@@ -1,8 +1,14 @@
+import os
+
 import streamlit as st
 import google.generativeai as genai
 
 # Configure the Generative AI model
-genai.configure(api_key="AIzaSyAQKuYgRUUYyJiiqrXLoW0Hmx-UVb_OcsA")
+api_key = os.environ.get("GEMINI_API_KEY")
+if not api_key:
+    st.error("Set the GEMINI_API_KEY environment variable before starting the app.")
+    st.stop()
+genai.configure(api_key=api_key)
 
 # Initialize the model
 model = genai.GenerativeModel('gemini-1.5-flash')
